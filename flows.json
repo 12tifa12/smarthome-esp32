@@ -1,0 +1,937 @@
+[
+    {
+        "id": "5deb3fd8ddc28270",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "flowSmart",
+        "type": "tab",
+        "label": "Smart Home",
+        "disabled": false,
+        "info": "E6 door alert, M11 BLE presence, M12 IR control"
+    },
+    {
+        "id": "brokerLocal",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "nodered-dashboard",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "uiTab",
+        "type": "ui_tab",
+        "name": "Smart Home",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "gSys",
+        "type": "ui_group",
+        "name": "System",
+        "tab": "uiTab",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "gDoor",
+        "type": "ui_group",
+        "name": "Door alert (E6)",
+        "tab": "uiTab",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "gPres",
+        "type": "ui_group",
+        "name": "Presence (M11)",
+        "tab": "uiTab",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "gIr",
+        "type": "ui_group",
+        "name": "IR remote (M12)",
+        "tab": "uiTab",
+        "order": 4,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "bdc0bb676a557abc",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "mqttOut",
+        "type": "mqtt out",
+        "z": "flowSmart",
+        "name": "to ESP32",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "brokerLocal",
+        "x": 1000,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "tStatus",
+        "type": "ui_text",
+        "z": "flowSmart",
+        "group": "gSys",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Board",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 400,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "inStatus",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 40,
+        "wires": [
+            [
+                "tStatus"
+            ]
+        ]
+    },
+    {
+        "id": "tDoor",
+        "type": "ui_text",
+        "z": "flowSmart",
+        "group": "gDoor",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Door",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 400,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "inDoor",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/door/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "tDoor"
+            ]
+        ]
+    },
+    {
+        "id": "toastAlarm",
+        "type": "ui_toast",
+        "z": "flowSmart",
+        "position": "top right",
+        "displayTime": "6",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "alarm popup",
+        "x": 630,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "tAlarm",
+        "type": "ui_text",
+        "z": "flowSmart",
+        "group": "gDoor",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last alarm",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 630,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "fAlarm",
+        "type": "function",
+        "z": "flowSmart",
+        "name": "alarm text",
+        "func": "const reasons = { too_long: 'Door open too long', intrusion: 'Door opened while nobody is home!' };\nmsg.topic = 'DOOR ALARM';\nmsg.payload = reasons[msg.payload] || msg.payload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 160,
+        "wires": [
+            [
+                "toastAlarm",
+                "tAlarm"
+            ]
+        ]
+    },
+    {
+        "id": "inAlarm",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/door/alarm",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 160,
+        "wires": [
+            [
+                "fAlarm"
+            ]
+        ]
+    },
+    {
+        "id": "sLimit",
+        "type": "ui_slider",
+        "z": "flowSmart",
+        "name": "",
+        "label": "Open limit (s)",
+        "tooltip": "",
+        "group": "gDoor",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "home/team/door/limit/set",
+        "topicType": "str",
+        "min": "5",
+        "max": "120",
+        "step": "5",
+        "className": "",
+        "x": 410,
+        "y": 220,
+        "wires": [
+            [
+                "mqttOut"
+            ]
+        ]
+    },
+    {
+        "id": "inLimit",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/door/limit",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 220,
+        "wires": [
+            [
+                "sLimit"
+            ]
+        ]
+    },
+    {
+        "id": "tScene",
+        "type": "ui_text",
+        "z": "flowSmart",
+        "group": "gPres",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Scene",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 400,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "inScene",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/presence/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 280,
+        "wires": [
+            [
+                "tScene"
+            ]
+        ]
+    },
+    {
+        "id": "tMostafa",
+        "type": "ui_text",
+        "z": "flowSmart",
+        "group": "gPres",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Mostafa",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 400,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "inMostafa",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/presence/mostafa",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 320,
+        "wires": [
+            [
+                "tMostafa"
+            ]
+        ]
+    },
+    {
+        "id": "gRssi",
+        "type": "ui_gauge",
+        "z": "flowSmart",
+        "name": "",
+        "group": "gPres",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Phone signal",
+        "label": "dBm",
+        "format": "{{value}}",
+        "min": "-100",
+        "max": "-30",
+        "colors": [
+            "#b50012",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "-85",
+        "seg2": "-70",
+        "diff": false,
+        "className": "",
+        "x": 410,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "inRssi",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/presence/mostafa/rssi",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 360,
+        "wires": [
+            [
+                "gRssi"
+            ]
+        ]
+    },
+    {
+        "id": "dMode",
+        "type": "ui_dropdown",
+        "z": "flowSmart",
+        "name": "",
+        "label": "Mode",
+        "tooltip": "",
+        "place": "Select mode",
+        "group": "gPres",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Automatic (phone)",
+                "value": "auto",
+                "type": "str"
+            },
+            {
+                "label": "Force HOME",
+                "value": "home",
+                "type": "str"
+            },
+            {
+                "label": "Force AWAY",
+                "value": "away",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "home/team/presence/mode/set",
+        "topicType": "str",
+        "className": "",
+        "x": 410,
+        "y": 400,
+        "wires": [
+            [
+                "mqttOut"
+            ]
+        ]
+    },
+    {
+        "id": "inMode",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/presence/mode",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 400,
+        "wires": [
+            [
+                "dMode"
+            ]
+        ]
+    },
+    {
+        "id": "iName",
+        "type": "ui_text_input",
+        "z": "flowSmart",
+        "name": "",
+        "label": "New code name",
+        "tooltip": "e.g. tv_power",
+        "group": "gIr",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "text",
+        "delay": "0",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 160,
+        "y": 480,
+        "wires": [
+            [
+                "cName"
+            ]
+        ]
+    },
+    {
+        "id": "cName",
+        "type": "change",
+        "z": "flowSmart",
+        "name": "remember name",
+        "rules": [
+            {
+                "t": "set",
+                "p": "irName",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 390,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fLearn",
+        "type": "function",
+        "z": "flowSmart",
+        "name": "learn",
+        "func": "const name = (flow.get('irName') || '').trim();\nif (!name) return null;\nmsg.topic = 'home/team/ir/learn';\nmsg.payload = name;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 520,
+        "wires": [
+            [
+                "mqttOut"
+            ]
+        ]
+    },
+    {
+        "id": "bLearn",
+        "type": "ui_button",
+        "z": "flowSmart",
+        "name": "",
+        "group": "gIr",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Learn (then press remote)",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#2e7d32",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 160,
+        "y": 520,
+        "wires": [
+            [
+                "fLearn"
+            ]
+        ]
+    },
+    {
+        "id": "dCodes",
+        "type": "ui_dropdown",
+        "z": "flowSmart",
+        "name": "",
+        "label": "Stored code",
+        "tooltip": "",
+        "place": "Select a code",
+        "group": "gIr",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "multiple": false,
+        "options": [],
+        "payload": "",
+        "topic": "",
+        "topicType": "str",
+        "className": "",
+        "x": 630,
+        "y": 580,
+        "wires": [
+            [
+                "cSel"
+            ]
+        ]
+    },
+    {
+        "id": "fCodes",
+        "type": "function",
+        "z": "flowSmart",
+        "name": "codes -> options",
+        "func": "return { options: Array.isArray(msg.payload) ? msg.payload : [] };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 580,
+        "wires": [
+            [
+                "dCodes"
+            ]
+        ]
+    },
+    {
+        "id": "inCodes",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/ir/codes",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 580,
+        "wires": [
+            [
+                "fCodes"
+            ]
+        ]
+    },
+    {
+        "id": "cSel",
+        "type": "change",
+        "z": "flowSmart",
+        "name": "remember selection",
+        "rules": [
+            {
+                "t": "set",
+                "p": "irSel",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 860,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fSend",
+        "type": "function",
+        "z": "flowSmart",
+        "name": "send selected",
+        "func": "const name = flow.get('irSel');\nif (!name) return null;\nmsg.topic = 'home/team/ir/send';\nmsg.payload = name;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 640,
+        "wires": [
+            [
+                "mqttOut"
+            ]
+        ]
+    },
+    {
+        "id": "bSend",
+        "type": "ui_button",
+        "z": "flowSmart",
+        "name": "",
+        "group": "gIr",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Send",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#1565c0",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 160,
+        "y": 640,
+        "wires": [
+            [
+                "fSend"
+            ]
+        ]
+    },
+    {
+        "id": "fDelete",
+        "type": "function",
+        "z": "flowSmart",
+        "name": "delete selected",
+        "func": "const name = flow.get('irSel');\nif (!name) return null;\nmsg.topic = 'home/team/ir/delete';\nmsg.payload = name;\nflow.set('irSel', '');\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 680,
+        "wires": [
+            [
+                "mqttOut"
+            ]
+        ]
+    },
+    {
+        "id": "bDelete",
+        "type": "ui_button",
+        "z": "flowSmart",
+        "name": "",
+        "group": "gIr",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Delete",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#b71c1c",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 160,
+        "y": 680,
+        "wires": [
+            [
+                "fDelete"
+            ]
+        ]
+    },
+    {
+        "id": "tIr",
+        "type": "ui_text",
+        "z": "flowSmart",
+        "group": "gIr",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 400,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "inIr",
+        "type": "mqtt in",
+        "z": "flowSmart",
+        "name": "",
+        "topic": "home/team/ir/status",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "brokerLocal",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 740,
+        "wires": [
+            [
+                "tIr"
+            ]
+        ]
+    },
+    {
+        "id": "0f66351af881742f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
