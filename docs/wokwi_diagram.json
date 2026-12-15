@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "author": "Mostafa Mohamed Osama, Yahia Farahat, Aly Ahmed Abdelrahman, Omar Mohamed Abdelmohsen",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": -0.18, "left": 196.57, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": -297.6,
+      "left": -201.6,
+      "attrs": { "text": "Smart Home with ESP32-S3: E6 door alert, M11 BLE presence, M12 IR control" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -82, "left": -256.1, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "tReed",
+      "top": -86.4,
+      "left": -595.2,
+      "attrs": { "text": "Reed switch (door) -> GPIO 7, INPUT_PULLUP" }
+    },
+    { "type": "wokwi-gnd", "id": "g1", "top": -38.4, "left": -269.4, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24,
+      "left": 66.65,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -109.2, "left": 71, "attrs": { "color": "red" } },
+    { "type": "wokwi-gnd", "id": "g2", "top": -57.6, "left": 47.4, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -33.6,
+      "left": -67.75,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -160.8, "left": -103.8, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "g3", "top": -57.6, "left": -96.6, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "tQ1",
+      "top": -182.4,
+      "left": -297.6,
+      "attrs": { "text": "Buzzer: switched by 2N2222A (Q1), buzzer + on 5 V - see driver_stages.png" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rel1",
+      "top": 198.2,
+      "left": -285.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "rel2",
+      "top": 207.8,
+      "left": -410,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tRel1",
+      "top": 297.6,
+      "left": -297.6,
+      "attrs": { "text": "Relay 1 (room light)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tRel2",
+      "top": 288,
+      "left": -528,
+      "attrs": { "text": "Relay 2 (away light)" }
+    },
+    { "type": "wokwi-gnd", "id": "g4", "top": 126.2, "left": -297.8, "rotate": 180, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "v1", "top": 125.56, "left": -163.2, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "tv1",
+      "top": 105.6,
+      "left": -163.2,
+      "attrs": { "text": "5 V" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 340.8,
+      "left": -259.75,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 332.4,
+      "left": -284.2,
+      "attrs": { "color": "white" }
+    },
+    { "type": "wokwi-gnd", "id": "g5", "top": 393.6, "left": -279, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "tRelNote",
+      "top": 441.6,
+      "left": -681.6,
+      "attrs": {
+        "text": "2-ch relay module: JD-VCC jumper removed, RY-VCC = 5 V, VCC = 3.3 V, active LOW"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tRgb",
+      "top": 105.6,
+      "left": 297.6,
+      "attrs": { "text": "Onboard RGB LED (GPIO 48) = 'home' light, no wiring" }
+    },
+    {
+      "type": "wokwi-ir-receiver",
+      "id": "ir1",
+      "top": 209.95,
+      "left": -97.62,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-ir-remote", "id": "remote1", "top": -278.4, "left": 662.4, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "g6", "top": 164.6, "left": -48.2, "rotate": 180, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 205.55,
+      "left": 76.8,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 159.6,
+      "left": 23,
+      "attrs": { "color": "purple" }
+    },
+    { "type": "wokwi-gnd", "id": "g7", "top": 220.8, "left": 28.2, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "tQ2",
+      "top": 547.2,
+      "left": -249.6,
+      "rotate": 90,
+      "attrs": {
+        "text": "IR LED 940 nm: switched by 2N2222A (Q2), 5 V -> 33 ohm -> IR LED - see driver_stages.png"
+      }
+    },
+    { "type": "wokwi-gnd", "id": "g0", "top": 211.7, "left": 144.3, "rotate": 90, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "tPow",
+      "top": 307.2,
+      "left": 96,
+      "attrs": {
+        "text": "Power: ESP32 via USB-C (COM port). External 5 V 2 A adapter feeds the 5 V rail; common GND. GPIO 4 unused."
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:7", "sw1:2", "green", [] ],
+    [ "sw1:1", "g1:GND", "black", [] ],
+    [ "esp:6", "r1:2", "orange", [] ],
+    [ "r1:1", "led1:A", "orange", [] ],
+    [ "led1:C", "g2:GND", "black", [] ],
+    [ "esp:5", "r2:2", "blue", [] ],
+    [ "r2:1", "bz1:2", "blue", [] ],
+    [ "bz1:1", "g3:GND", "black", [] ],
+    [ "esp:15", "rel1:IN", "purple", [] ],
+    [ "esp:16", "rel2:IN", "purple", [] ],
+    [ "esp:3V3.2", "rel1:VCC", "orange", [] ],
+    [ "esp:3V3.2", "rel2:VCC", "orange", [] ],
+    [ "rel1:GND", "g4:GND", "black", [] ],
+    [ "rel2:GND", "g4:GND", "black", [] ],
+    [ "rel1:COM", "v1:VCC", "red", [] ],
+    [ "rel1:NO", "r3:1", "yellow", [] ],
+    [ "r3:2", "led2:A", "yellow", [] ],
+    [ "led2:C", "g5:GND", "black", [] ],
+    [ "esp:17", "ir1:DAT", "green", [] ],
+    [ "esp:3V3.1", "ir1:VCC", "orange", [] ],
+    [ "ir1:GND", "g6:GND", "black", [] ],
+    [ "esp:18", "r4:2", "blue", [] ],
+    [ "r4:1", "led3:A", "blue", [] ],
+    [ "led3:C", "g7:GND", "black", [] ],
+    [ "esp:GND.1", "g0:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}

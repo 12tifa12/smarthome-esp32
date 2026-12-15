@@ -11,10 +11,11 @@ It implements three features on one board, controlled and monitored through MQTT
 
 **Integration:** if the door opens while nobody is home (presence scene "away"), the alarm goes off immediately as an *intrusion*, instead of waiting for the open-time limit.
 
-**Team:** Mostafa Mohamed Osama
-Yahia Farahat
-Aly Ahmed Abdelrahman
-Omar Mohamed Abdelmohsen
+**Team:**
+- Mostafa Mohamed Osama
+- Yahia Farahat
+- Aly Ahmed Abdelrahman
+- Omar Mohamed Abdelmohsen
 
 ---
 
@@ -52,6 +53,16 @@ Omar Mohamed Abdelmohsen
 
 GPIO 4 is not used (bad solder joint on our board).
 
+### Wiring diagram
+
+- Interactive diagram (Wokwi): https://wokwi.com/projects/483493136052852737
+- Screenshot: [`docs/wiring.png`](docs/wiring.png); source: [`docs/wokwi_diagram.json`](docs/wokwi_diagram.json)
+- Transistor driver stages (Q1 buzzer, Q2 IR LED): [`docs/driver_stages.png`](docs/driver_stages.png)
+
+Wokwi has no NPN transistor, reed switch or IR LED part. The diagram therefore uses a slide switch for the reed switch and a purple LED for the IR LED, and it leaves out the two 2N2222A stages. Those stages are drawn separately in `driver_stages.png`.
+
+![Wiring diagram](docs/wiring.png)
+
 ### Power
 
 - The ESP32 is powered over USB-C (laptop or phone charger), port labelled **COM**.
@@ -73,14 +84,31 @@ GPIO 4 is not used (bad solder joint on our board).
 
 ```
 include/
-  smarthome.h        shared declarations
-  secrets.h          Wi-Fi + MQTT settings (not in Git, see below)
+  smarthome.h          shared declarations
+  secrets.example.h    template for secrets.h
+  secrets.h            Wi-Fi + MQTT settings (not in Git, see below)
 src/
-  main.cpp           Wi-Fi, MQTT connection, message routing
-  door.cpp           E6 door / window alert
-  presence.cpp       M11 BLE presence detection
-  ir.cpp             M12 IR learn / replay
-flows.json           Node-RED dashboard
+  main.cpp             Wi-Fi, MQTT connection, message routing
+  door.cpp             E6 door / window alert
+  presence.cpp         M11 BLE presence detection
+  ir.cpp               M12 IR learn / replay
+tests/                 standalone test sketches (not built, see tests/README.md)
+  e6.cpp               E6 on its own
+  ble.cpp              BLE scan + relay toggle check
+  m11 ble working.cpp  M11 on its own
+  m12 ir testing.cpp   IR receive + send loopback test
+  m12 mqtt done.cpp    M12 on its own (learn / send / delete over MQTT)
+docs/                  wiring diagram, screenshots and photos of the working system
+  wiring.png                         wiring diagram (Wokwi screenshot)
+  wokwi_diagram.json                 Wokwi diagram source
+  driver_stages.png                  2N2222A driver stages (buzzer, IR LED)
+  dashboard.png                      Node-RED dashboard
+  flow.png                           Node-RED flow
+  mqtt.png                           MQTT messages during an alarm sequence
+  serial monitor start.png           firmware start-up output
+  serial monitor start fullscreen.png
+  hardware top down.jpeg             the wired breadboard
+flows.json             Node-RED dashboard
 platformio.ini
 ```
 
